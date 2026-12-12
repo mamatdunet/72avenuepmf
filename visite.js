@@ -4,7 +4,8 @@
 // puis les orthophotos de l'IGN servies en direct : '2003', '2008', '2014', '2018', '2021', 'auj', et 'plan') ;
 // txt une phrase par ligne ; zone cercles [x, y, rayon en m, légende] ; lien [texte, adresse] ;
 // img l'image montrée pendant chaque phrase, dans l'ordre de txt : elle doit correspondre à ce que dit la voix ;
-// ill illustrations [fichier, légende, première phrase, dernière phrase] affichées par-dessus la carte.
+// ill illustrations [fichier, légende, première phrase, dernière phrase, repères] affichées par-dessus la carte.
+//     repères tracés sur le cliché : [étiquette, phrase, moment dans la phrase (0 à 1), contour en % de l'image, place de l'étiquette, dernière phrase (facultatif)]
 // Les faits d'histoire viennent des documents listés dans SOURCES.md ; le reste se lit sur les images.
 window.VISITE=[
 {"t":"Un siècle vu du ciel","x":653700,"y":6860030,"z":2.6,"a":"1934","b":"auj","img":["auj","auj","1934","1950","auj"],"zone":[[653637,6860316,45,"72"],[653858,6859797,45,"2"]],"txt":[
@@ -14,7 +15,7 @@ window.VISITE=[
  "Chaque survol est devenu une carte que l'on peut superposer aux autres, au mètre près ou presque.",
  "Les orthophotos récentes de l'IGN prennent le relais à partir de 2003, jusqu'à la vue d'aujourd'hui."]},
 {"t":"1923, avant la carte","x":653620,"y":6860480,"z":3.4,"a":"1934","b":"auj","img":["1934","1934","1934","1934","1934"],
- "ill":[["docs/oblique-1923-gares.jpg","26 juin 1923, vue oblique depuis la rive droite : la gare de Lyon au premier plan, le viaduc du métro, la gare d'Austerlitz et le Jardin des Plantes au fond. IGN, mission CAF B-107, cliché 20.",0,2],["docs/oblique-1923-seine.jpg","26 juin 1923 : la Seine, les Magasins généraux le long du quai d'Austerlitz et les voies de la gare. IGN, mission CAF B-107, cliché 5.",3,4]],
+ "ill":[["docs/oblique-1923-gares.jpg","26 juin 1923, vue oblique depuis la rive droite : la gare de Lyon au premier plan, le viaduc du métro, la gare d'Austerlitz et le Jardin des Plantes au fond. IGN, mission CAF B-107, cliché 20.",0,2,[["Gare de Lyon",2,0.02,[42,77,63,60,71,60,80,70,78,77,62,88,51,90],[60,56.5]],["Gare d'Austerlitz",2,0.2,[20.5,19,50,16.5,50.5,22,21,26],[35,13.5]],["Viaduc du métro",2,0.56,[49.5,25,53,25,63,36,61.5,38.5,51,30],[68,30]]]],["docs/oblique-1923-seine.jpg","26 juin 1923 : la Seine, les Magasins généraux le long du quai d'Austerlitz et les voies de la gare. IGN, mission CAF B-107, cliché 5.",3,4,[["Magasins généraux",3,0.25,[14,32,69,11,70.5,17,20,39],[47,31]],["Voies et halles de marchandises",4,0.1,[0,12,44,9,58,11.5,46,17,38,21.5,0,24],[24,6.5]]]]],
  "lien":["Les photographies aériennes anciennes de l'IGN (Remonter le temps)","https://remonterletemps.ign.fr/"],"txt":[
  "Les plus anciennes photographies du quartier conservées par l'IGN ne sont pas des cartes : ce sont des vues obliques, prises par la porte d'un avion de la Compagnie aérienne française.",
  "Celle-ci date du 26 juin 1923.",
@@ -34,7 +35,7 @@ window.VISITE=[
  "En 1985, la halle travaille toujours ; le Sernam la quittera en 2006.",
  "Inscrite aux monuments historiques en 2012, elle abrite depuis 2017 Station F, un campus de jeunes entreprises."]},
 {"t":"1950 : le port et les Magasins généraux","x":653800,"y":6860230,"z":4.3,"a":"1950","b":"auj","zone":[[653860,6860180,110,"Magasins généraux"]],
- "ill":[["docs/oblique-1951-austerlitz.jpg","20 juillet 1951 : la gare d'Austerlitz, le viaduc du métro et, le long de la Seine, les toits-terrasses des Magasins généraux. IGN, cliché oblique 14 de la mission du 20 juillet 1951.",3,4]],
+ "ill":[["docs/oblique-1951-austerlitz.jpg","20 juillet 1951 : la gare d'Austerlitz, le viaduc du métro et, le long de la Seine, les toits-terrasses des Magasins généraux. IGN, cliché oblique 14 de la mission du 20 juillet 1951.",3,4,[["Gare",3,0.56,[42,30,49,27,56,30,58,62,41,63],[49,24],3],["Viaduc",3,0.65,[0,60.5,17,59,30,58.5,60,54.5,68,54.5,85,49.5,100,41.5,100,45,86,53,68,58,60,58,30,61.5,24,62.5,0,68],[80,46],3],["Entrepôts",3,0.76,[22,10,26.5,10,30,58,23.5,59],[35,14]],["Port",3,0.9,[20,10,22,10,23.5,50,21,50],[14.5,24],3]]]],
  "lien":["La Cité de la mode et du design, anciens Magasins généraux (Wikipédia)","https://fr.wikipedia.org/wiki/Cit%C3%A9_de_la_mode_et_du_design"],"img":["1950","1950","1950","1950","auj"],"txt":[
  "Le 30 mai 1950, un avion de l'IGN survole le quartier à basse altitude : sur cette image, un pixel représente une dizaine de centimètres.",
  "Le long du fleuve, les Magasins généraux d'Austerlitz : un entrepôt en béton de 1907, dont le toit-terrasse, très clair, sert de quai haut.",

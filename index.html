@@ -107,6 +107,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 #vue{position:absolute;z-index:950;left:12px;right:12px;top:52px;margin:0 auto;width:fit-content;max-width:min(880px,calc(100% - 24px));box-sizing:border-box;background:var(--cartouche);padding:6px 6px 4px;border-radius:2px;box-shadow:0 3px 18px rgba(0,0,0,.6);transition:opacity .8s}
 #vue[hidden]{display:block;opacity:0;pointer-events:none}
 #vue img{display:block;max-width:100%;margin:0 auto;object-fit:contain}
+#vue-rep{position:absolute;pointer-events:none}
+#vue-rep svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+#vue-rep polygon{fill:rgba(255,210,63,.08);stroke:#ffd23f;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .5s}
+#vue-rep .etq{transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;box-shadow:0 1px 5px rgba(0,0,0,.6)}
+#vue-rep .on{opacity:1}
 #vue figcaption{font-size:12px;line-height:1.35;color:var(--encre-douce);padding:4px 2px 0}
 /* la phrase dite par la voix s'affiche au-dessus du bloc, comme un sous-titre de film */
 #n-texte.voix{position:absolute;left:0;right:0;bottom:100%;margin:0 0 12px;min-height:0;padding:0 4px;text-align:center;font-size:17px;line-height:1.6;font-weight:500;color:#fff;pointer-events:none}
@@ -116,7 +121,7 @@ body.visite .leaflet-apres-pane{transition:opacity 1.6s ease-in-out}
 body.visite #cartouche{display:none}
 @media (max-width:640px){
   #cartouche h1{font-size:20px}
-  #vue{top:44px}
+  #vue{top:44px}#vue-rep .etq{font-size:10px;padding:1px 5px}
   body.visite #cartouche{display:none}
   /* visite sur téléphone : notice au plus court */
   #notice{bottom:6px;width:calc(100% - 12px);padding:6px 9px 8px;border-top-width:3px}
@@ -173,7 +178,7 @@ body.visite #cartouche{display:none}
   <span class="etq g" id="etq-a"></span><span class="etq d" id="etq-b"></span>
 </div>
 <div class="etq" id="epoque" hidden></div>
-<figure id="vue" hidden><img alt=""><figcaption></figcaption></figure>
+<figure id="vue" hidden><img alt=""><div id="vue-rep"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><figcaption></figcaption></figure>
 <aside id="notice" aria-live="polite" hidden>
   <button id="quitter" type="button" title="Quitter la visite" aria-label="Quitter la visite">×</button>
   <p id="n-etape"></p>
@@ -369,14 +374,23 @@ body.visite #cartouche{display:none}
     if(r)for(var k=0;k<r.length;k++)if(H.t>=r[k])ici=k;
     var ph=r?Math.max(0,ici):Math.min(SEQ.length-1,Math.floor(H.t/H.d*SEQ.length));
     if(!H.manuel&&SEQ[ph])voir(SEQ[ph]);
-    illustrer(e,ph);
+    var fr=r?(H.t-r[ph])/(((ph+1<r.length)?r[ph+1]:H.d)-r[ph]):H.t/H.d*SEQ.length-ph;
+    illustrer(e,ph,fr);
     el('n-texte').classList.toggle('voix',!!r);
     for(var j=0;j<sp.length;j++)sp[j].classList.toggle('ici',j===ici);
   }
   // Illustration (vue oblique, cliché brut) montrée pendant certaines phrases : ill = [[fichier, légende, première phrase, dernière phrase]]
-  function illustrer(e,ph){var v=el('vue'),c=null;(e&&e.ill||[]).forEach(function(q){if(ph>=q[2]&&ph<=q[3])c=q;});
-    if(!c){v.hidden=true;return;}var im=v.firstChild;if(im.getAttribute('src')!==c[0]){im.src=c[0];im.alt=c[1];v.lastChild.textContent=c[1];}
-    im.style.maxHeight=Math.max(120,el('notice').getBoundingClientRect().top-(window.innerWidth<=640?44:52)-(window.innerWidth<=640?110:160))+'px';v.hidden=false;}
+  // repères = contours et étiquettes tracés sur le cliché au moment où la voix nomme chaque lieu
+  function caler(){var v=el('vue'),im=v.firstChild,rp=el('vue-rep');rp.style.left=im.offsetLeft+'px';rp.style.top=im.offsetTop+'px';rp.style.width=im.offsetWidth+'px';rp.style.height=im.offsetHeight+'px';}
+  function illustrer(e,ph,fr){var v=el('vue'),c=null;(e&&e.ill||[]).forEach(function(q){if(ph>=q[2]&&ph<=q[3])c=q;});
+    if(!c){v.hidden=true;return;}var im=v.firstChild,rp=el('vue-rep'),sv=rp.firstChild;
+    if(im.getAttribute('src')!==c[0]){im.onload=caler;im.src=c[0];im.alt=c[1];v.lastChild.textContent=c[1];
+      while(sv.firstChild)sv.removeChild(sv.firstChild);while(rp.lastChild!==sv)rp.removeChild(rp.lastChild);
+      (c[4]||[]).forEach(function(m){var pg=document.createElementNS('http://www.w3.org/2000/svg','polygon'),pts=[];for(var k=0;k<m[3].length;k+=2)pts.push(m[3][k]+','+m[3][k+1]);
+        pg.setAttribute('points',pts.join(' '));sv.appendChild(pg);var s=document.createElement('span');s.className='etq';s.textContent=m[0];s.style.left=m[4][0]+'%';s.style.top=m[4][1]+'%';rp.appendChild(s);});}
+    im.style.maxHeight=Math.max(120,el('notice').getBoundingClientRect().top-(window.innerWidth<=640?44:52)-(window.innerWidth<=640?110:160))+'px';caler();
+    (c[4]||[]).forEach(function(m,k){var on=(ph>m[1]||(ph===m[1]&&fr>=m[2]))&&(m[5]==null||ph<=m[5]);sv.children[k].classList.toggle('on',on);rp.children[k+1].classList.toggle('on',on);});
+    v.hidden=false;}
   function placer(t){H.t=Math.max(0,Math.min(H.d,t));H.fini=false;H.manuel=false;if(audio){try{audio.currentTime=Math.min(H.t,Math.max(0,(audio.duration||H.d)-0.05));}catch(x){}if(!H.pause&&audio.paused)audio.play().catch(function(){});}dessiner();}
   function pause(){
     if(H.fini){H.pause=false;placer(0);if(audio)audio.play().catch(function(){});return;}
