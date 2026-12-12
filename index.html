@@ -108,21 +108,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 #vue[hidden]{display:block;opacity:0;pointer-events:none}
 #vue img{display:block;max-width:100%;margin:0 auto;object-fit:contain}
 #vue figcaption{font-size:12px;line-height:1.35;color:var(--encre-douce);padding:4px 2px 0}
-#n-texte.voix span{opacity:.5;transition:opacity .3s}#n-texte.voix span.ici{opacity:1}
+/* la phrase dite par la voix s'affiche au-dessus du bloc, comme un sous-titre de film */
+#n-texte.voix{position:absolute;left:0;right:0;bottom:100%;margin:0 0 12px;min-height:0;padding:0 4px;text-align:center;font-size:17px;line-height:1.6;font-weight:500;color:#fff;pointer-events:none}
+#n-texte.voix span{display:none;opacity:1}
+#n-texte.voix span.ici{display:inline;background:rgba(10,12,15,.78);padding:2px 7px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 body.visite .leaflet-apres-pane{transition:opacity 1.6s ease-in-out}
 body.visite #cartouche{display:none}
 @media (max-width:640px){
   #cartouche h1{font-size:20px}
   #vue{top:44px}
   body.visite #cartouche{display:none}
-  /* visite sur téléphone : notice au plus court, et seulement la phrase que la voix est en train de dire */
+  /* visite sur téléphone : notice au plus court */
   #notice{bottom:6px;width:calc(100% - 12px);padding:6px 9px 8px;border-top-width:3px}
   #n-etape{font-size:10px;margin:0 28px 0 0}#notice h2{font-size:15px;margin:0 28px 3px 0}
   #n-texte{font-size:13.5px;line-height:1.35;min-height:0}
-  /* la phrase dite par la voix s'affiche au-dessus du bloc, comme un sous-titre de film */
-  #n-texte.voix{position:absolute;left:0;right:0;bottom:100%;margin:0 0 9px;padding:0 4px;text-align:center;font-size:15px;line-height:1.55;font-weight:500;color:#fff;pointer-events:none}
-  #n-texte.voix span{display:none;opacity:1}
-  #n-texte.voix span.ici{display:inline;background:rgba(10,12,15,.78);padding:2px 7px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  #n-texte.voix{font-size:15px;line-height:1.55;margin-bottom:9px}
   #n-lien{display:none}
   #lecteur{margin-top:5px;gap:6px}#pause,#son,#prec,#suiv{width:44px;height:44px}#temps{font-size:11px}
   #notice .actions{margin-top:5px;gap:4px;flex-wrap:nowrap}#notice button{font-size:12px;padding:6px 7px}
@@ -376,7 +376,7 @@ body.visite #cartouche{display:none}
   // Illustration (vue oblique, cliché brut) montrée pendant certaines phrases : ill = [[fichier, légende, première phrase, dernière phrase]]
   function illustrer(e,ph){var v=el('vue'),c=null;(e&&e.ill||[]).forEach(function(q){if(ph>=q[2]&&ph<=q[3])c=q;});
     if(!c){v.hidden=true;return;}var im=v.firstChild;if(im.getAttribute('src')!==c[0]){im.src=c[0];im.alt=c[1];v.lastChild.textContent=c[1];}
-    im.style.maxHeight=Math.max(120,el('notice').getBoundingClientRect().top-(window.innerWidth<=640?44:52)-(window.innerWidth<=640?110:62))+'px';v.hidden=false;}
+    im.style.maxHeight=Math.max(120,el('notice').getBoundingClientRect().top-(window.innerWidth<=640?44:52)-(window.innerWidth<=640?110:160))+'px';v.hidden=false;}
   function placer(t){H.t=Math.max(0,Math.min(H.d,t));H.fini=false;H.manuel=false;if(audio){try{audio.currentTime=Math.min(H.t,Math.max(0,(audio.duration||H.d)-0.05));}catch(x){}if(!H.pause&&audio.paused)audio.play().catch(function(){});}dessiner();}
   function pause(){
     if(H.fini){H.pause=false;placer(0);if(audio)audio.play().catch(function(){});return;}
