@@ -287,7 +287,7 @@ body.visite #cartouche{display:none}
   el('plier').addEventListener('click',function(){var p=el('cartouche').classList.toggle('plie');this.textContent=p?'+':'–';this.setAttribute('aria-expanded',String(!p));this.title=p?'Déplier le cartouche':'Replier le cartouche';});
 
   // ---- Visite guidée ----
-  // Chaque étape : t (titre), x,y,z (cadrage), a (image d'avant), b (image d'après), txt (paragraphes), zone ([x,y,rayon,nom]), lien, ill (illustrations)
+  // Chaque étape : t (titre), x,y,z (cadrage), a (image d'avant), b (image d'après), txt (paragraphes), zone ([nom, contour en Lambert-93]), lien, ill (illustrations)
   var V=window.VISITE||[],REP=window.REPERES||[],num=-1,zones=L.layerGroup().addTo(map),audio=null,voix=(window.REPERES||[]).length>0,muet=false,auto=true; // les étapes s'enchaînent seules, comme une vidéo
   el('nb-etapes').textContent=V.length;
   V.forEach(function(e,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=e.t;b.addEventListener('click',function(){aller(i);});li.appendChild(b);el('liste').appendChild(li);});
@@ -295,8 +295,8 @@ body.visite #cartouche{display:none}
     var mobile=window.innerWidth<=640,z=e.z-(mobile?0.75:0),c=L.latLng(e.y,e.x),sz=map.getSize();
     // place libre : sous l'étiquette d'époque, au-dessus de la notice (et du sous-titre sur téléphone)
     var haut=56,bas=(el('notice').offsetHeight||0)+(mobile?86:24),lw=sz.x-24,lh=Math.max(120,sz.y-haut-bas);
-    if(e.zone&&e.zone.length){ // tous les lieux cerclés doivent tenir dans la vue : on dézoome et on recentre s'il le faut
-      var b=L.latLngBounds([]);e.zone.forEach(function(zn){var r=zn[2]*1.25;b.extend([zn[1]-r,zn[0]-r]);b.extend([zn[1]+r,zn[0]+r]);});
+    if(e.zone&&e.zone.length){ // tous les lieux entourés doivent tenir dans la vue : on dézoome et on recentre s'il le faut
+      var b=L.latLngBounds([]);e.zone.forEach(function(zn){zn[1].forEach(function(p){b.extend([p[1],p[0]]);});});b=b.pad(0.15);
       var p0=map.project(b.getSouthWest(),0),p1=map.project(b.getNorthEast(),0),zf=Math.log(Math.min(lw/Math.abs(p1.x-p0.x),lh/Math.abs(p1.y-p0.y)))/Math.LN2;
       if(zf<z)z=zf;
       var pc=map.project(c,z),q0=map.project(b.getSouthWest(),z),q1=map.project(b.getNorthEast(),z);
@@ -344,8 +344,9 @@ body.visite #cartouche{display:none}
     el('prec').disabled=i===0;if(i===V.length-1){el('suiv').textContent='Fin';el('suiv').title='Terminer la visite';}else{el('suiv').innerHTML=ICO.suiv;el('suiv').title='Étape suivante';}el('suiv').setAttribute('aria-label',el('suiv').title);
     Array.prototype.forEach.call(el('liste').querySelectorAll('button'),function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
     zones.clearLayers();
-    (e.zone||[]).forEach(function(zn){var c=L.circle([zn[1],zn[0]],{radius:zn[2],color:'#ffd23f',weight:2.5,fill:false,interactive:false}).addTo(zones);
-      if(zn[3])c.bindTooltip(zn[3],{permanent:true,direction:'top',offset:[0,-4]});});
+    (e.zone||[]).forEach(function(zn){var haut=zn[1][0];zn[1].forEach(function(p){if(p[1]>haut[1])haut=p;});
+      L.polygon(zn[1].map(function(p){return [p[1],p[0]];}),{color:'#ffd23f',weight:2.5,lineJoin:'miter',fill:false,interactive:false}).addTo(zones);
+      if(zn[0])L.tooltip({permanent:true,direction:'top',offset:[0,-4]}).setLatLng([haut[1],haut[0]]).setContent(zn[0]).addTo(zones);});
     cadrer(e);
     history.replaceState(null,'','#etape-'+(i+1));
     H.t=0;H.d=duree(i);H.pause=false;H.fini=false;H.manuel=false;H.dernier=Date.now();
