@@ -2,7 +2,7 @@
 // Une étape par bloc : t titre ; x, y centre de la vue (Lambert-93) ; z zoom (6 = 12,5 cm par pixel) ;
 // a image montrée d'abord, b image montrée ensuite ('1934', '1950', '1960', '1973', '1985', '1992', '1997',
 // puis les orthophotos de l'IGN servies en direct : '2003', '2008', '2014', '2018', '2021', 'auj', et 'plan') ;
-// txt une phrase par ligne ; zone contours tracés sur la carte [légende, [[x, y], ...] en Lambert-93] ; lien [texte, adresse] ;
+// txt une phrase par ligne ; zone contours tracés sur la carte [légende, [[x, y], ...] en Lambert-93] (+ première et dernière phrases, place de l'étiquette, facultatifs) ; lien [texte, adresse] ;
 // img l'image montrée pendant chaque phrase, dans l'ordre de txt : elle doit correspondre à ce que dit la voix ;
 // ill illustrations [fichier, légende, première phrase, dernière phrase, repères] affichées par-dessus la carte.
 //     repères tracés sur le cliché : [étiquette, phrase, moment dans la phrase (0 à 1), contour en % de l'image, place de l'étiquette, dernière phrase (facultatif)]
@@ -48,7 +48,7 @@ window.VISITE=[
  "Treize ans plus tard, le 2 avril 1973, la voie express rive droite, inaugurée fin 1967, file le long de l'eau.",
  "Côté gare, le changement est invisible : la gare souterraine de banlieue, ouverte en 1969, est sous les voies ; elle deviendra en 1979 une station du RER C.",
  "En surface, les parkings ont gagné les cours de la gare et les quais."]},
-{"t":"1985, en couleur : la veille","x":653750,"y":6860100,"z":3.2,"a":"1985","b":"1973","lien":["La ZAC Paris Rive Gauche (Wikipédia)","https://fr.wikipedia.org/wiki/ZAC_Paris_Rive_Gauche"],"img":["1985","1985","1985","1985"],"txt":[
+{"t":"1985, en couleur : la veille","x":653750,"y":6860100,"z":3.2,"a":"1985","b":"1973","zone":[["Voies à ciel ouvert",[[653525,6860250],[653597,6860362],[653695,6860207],[653720,6860148],[653745,6860138],[653769,6860002],[653650,6860002],[653590,6860100]],1,1,[653560,6860180]],["Halles",[[653599,6860372],[653622,6860372],[653736,6860240],[653750,6860155],[653722,6860150],[653700,6860212]],1,1],["Entrepôts du quai",[[653596,6860484],[653914,6860122],[653887,6860098],[653569,6860460]],1,1],["Futur ministère des Finances",[[654111.0,6860056.4],[654170.2,6860104.3],[654187.5,6860082.9],[654128.4,6860035.0]],2,2]],"lien":["La ZAC Paris Rive Gauche (Wikipédia)","https://fr.wikipedia.org/wiki/ZAC_Paris_Rive_Gauche"],"img":["1985","1985","1985","1985"],"txt":[
  "Le 17 juillet 1985, l'IGN photographie Paris en couleur.",
  "C'est le dernier portrait du quartier d'avant : les voies à ciel ouvert, les halles, les entrepôts du quai, tout est encore en place.",
  "Mais la rive d'en face a commencé à bouger : le Palais omnisports de Bercy a ouvert l'année précédente, et le ministère des Finances va s'installer au bord du pont de Bercy en 1989.",

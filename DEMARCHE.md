@@ -97,6 +97,8 @@ Le texte de la visite (`visite.js`) s'appuie sur une recherche documentaire list
 
 **Les lieux désignés sur la carte.** La première version entourait les lieux d'un cercle. Matthieu les a trouvés grossiers : ils sont remplacés par des contours qui suivent l'emprise du lieu. Pour les bâtiments qui existent encore (le 72, le 2, le 15-21, Le Monde, la halle Freyssinet, la grande halle de la gare, le ministère des Finances), le contour vient des emprises de la BD TOPO de l'IGN, élargies de 3 m et simplifiées. Pour ce qui a disparu ou n'est pas un bâtiment (Magasins généraux de 1950, quai de la Rapée, pont de Bercy, pont Charles-de-Gaulle, chantier de la gare), je l'ai tracé sur la mosaïque de l'époque. Chaque contour a été contrôlé sur la photo correspondante. Celui du « 50-60 » entoure tout l'îlot situé entre le 72 et la rue suivante : je n'ai pas trouvé l'emprise exacte des lots A5 et A6, c'est une supposition.
 
+L'étape 7 (1985) n'entourait rien, ce qui la rendait difficile à suivre : elle désigne maintenant les voies, les halles et les entrepôts du quai pendant la phrase qui les cite, puis l'emplacement du futur ministère des Finances. Le Palais omnisports de Bercy, cité dans la même phrase, est hors du périmètre et n'apparaît donc pas.
+
 Sur la carte comme sur les vues obliques, un contour s'affiche d'abord en trait épais, légèrement rempli, puis s'allège au bout d'une seconde et demie (trait fin, sans remplissage) pour ne pas masquer l'image.
 
 **Le texte à l'écran.** Sur téléphone comme sur grand écran, le bloc de la visite ne garde que le titre, le lien vers la source et le lecteur ; la phrase que la voix est en train de dire s'affiche au-dessus, comme un sous-titre. Si l'on coupe la voix, le texte complet de l'étape revient dans le bloc.
