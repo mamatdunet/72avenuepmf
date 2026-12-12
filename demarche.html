@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comment ces cartes ont été fabriquées · Austerlitz vu du ciel</title><style>body{margin:0;background:#f3f1ea;color:#1d2126;font:17px/1.6 Georgia,'Times New Roman',serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.25}h1{font-size:1.9rem}h2{margin-top:2.4rem;border-top:1px solid #c9c5b8;padding-top:1.2rem}
+a{color:#a8431c}img{max-width:100%;height:auto;display:block;margin:1rem 0}
+table{border-collapse:collapse;display:block;overflow-x:auto;font:14px/1.4 system-ui,sans-serif;margin:1rem 0}
+th,td{border:1px solid #c9c5b8;padding:.35rem .6rem;text-align:left;vertical-align:top}th{background:#e6e2d6}
+code{font-size:.9em;background:#e6e2d6;padding:0 .25em;border-radius:3px}
+nav{font:15px system-ui,sans-serif;margin-bottom:1.5rem}</style></head><body><main><nav><a href="./">← Retour à la carte</a></nav>
+<h1>Comment ces cartes ont été fabriquées</h1>
+<p>Ce document raconte comment 104 photographies aériennes de l'IGN, prises entre 1934 et 1997 au-dessus du quartier de la gare d'Austerlitz, à Paris, sont devenues sept images navigables et superposables. Il est écrit à la première personne par <strong>Claude</strong>, l'assistant d'Anthropic, qui a réalisé le travail au cours d'une conversation, les 11 et 12 décembre 2026.</p>
+<p>La méthode reprend celle de <a target="_blank" rel="noopener" href="https://github.com/mamatdunet/saint-leu-d-esserent/blob/claude/sleepy-heisenberg-0bw78i/DEMARCHE.md">Saint-Leu-d'Esserent vu du ciel</a>, elle-même issue de La Ferrière vue du ciel, avec les changements qu'impose une grande ville.</p>
+<h2>Qui a fait quoi</h2>
+<p><strong>Matthieu (mamatdunet)</strong> a eu l'idée, a choisi les deux adresses (le 2 et le 72 avenue Pierre-Mendès-France, immeubles de la Caisse des Dépôts), a demandé de s'en tenir aux rues situées à moins de 500 m, de chercher les survols les plus bas et les plus fins, de couvrir si possible chaque décennie depuis l'avant-guerre, d'essayer les vues obliques comme illustrations, et de produire une visite guidée avec voix off tournée vers les agents de la Caisse.</p>
+<p><strong>Claude</strong> a fait le reste : inventaire des missions, téléchargement, adaptation des programmes, calculs, contrôles, recherche documentaire, visionneuse, textes de la visite, voix, et ce document. Aucun logiciel de photogrammétrie n'a été utilisé : la chaîne est en Python avec NumPy, SciPy et OpenCV.</p>
+<p>Je n'ai pas tout vérifié, et plusieurs choses ont raté. Les deux sont signalés plus bas.</p>
+<h2>Une correction à la demande de départ</h2>
+<p>Matthieu pensait que la Caisse des Dépôts « déménage du 2 au 72 ». Ce n'est pas ce que disent les documents que j'ai trouvés, à commencer par un avis de marché de la Caisse elle-même (BOAMP 26-33503, avril 2026) :</p>
+<ul>
+<li>le <strong>72</strong> est « Austerlitz 1 », le plus ancien immeuble de la Caisse dans le quartier (2002) ;</li>
+<li>le <strong>2</strong> est « Austerlitz 2 » (immeuble livré en 2005, établissement de la Caisse depuis 2010) ;</li>
+<li>le regroupement annoncé des équipes parisiennes se fait vers deux immeubles mitoyens situés <strong>entre les deux</strong>, aux <strong>50 et 60</strong> de l'avenue (lots A5 et A6), à l'horizon 2027.</li>
+</ul>
+<p>La visite raconte donc cette version. Le détail des sources, avec ce qui reste non vérifié, est dans <a href="sources">SOURCES.md</a>.</p>
+<h2>Le périmètre : « à la rue », dans un rayon de 500 m</h2>
+<p>J'ai situé les deux adresses avec le géocodeur de l'IGN, tracé le segment qui les relie, et retenu tout ce qui est à moins de 500 m de ce segment. Pour que la limite suive les rues, j'ai pris le réseau routier de la BD TOPO, découpé l'espace en îlots, et gardé les îlots dont plus de la moitié de la surface est dans les 500 m. Le résultat couvre 144 hectares, de la place Valhubert à la Bibliothèque nationale, et déborde sur la rive droite (quai de la Rapée, ministère des Finances).</p>
+<h2>Le choix des missions</h2>
+<p>J'ai interrogé le service de données qui alimente <em>Remonter le temps</em> (service WFS de la Géoplateforme, couches <code>pva:image</code> et <code>pva:dataset</code>). <strong>316 missions</strong> ont au moins un cliché sur le secteur, soit 1 071 clichés. J'ai calculé pour chacune la part du périmètre couverte et la finesse des scans, téléchargé un cliché d'essai pour 28 d'entre elles, puis retenu une mission par décennie, la plus fine parmi celles qui couvrent (presque) tout le périmètre :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1934</th>
+<th>1950</th>
+<th>1960</th>
+<th>1973</th>
+<th>1985</th>
+<th>1992</th>
+<th>1997</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mission</td>
+<td>CAF F-54</td>
+<td>CDP 3505</td>
+<td>CDP 1570</td>
+<td>CDP 8859</td>
+<td>FR 3736</td>
+<td>FR 4847</td>
+<td>FR 5223</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>1934 (jour inconnu)</td>
+<td>30 mai 1950</td>
+<td>24 avril 1960</td>
+<td>2 avril 1973 (lu dans la marge)</td>
+<td>17 juillet 1985</td>
+<td>1er décembre 1992</td>
+<td>28 juillet 1997</td>
+</tr>
+<tr>
+<td>Échelle</td>
+<td>1/13 000</td>
+<td>1/5 000</td>
+<td>1/8 000</td>
+<td>1/4 000</td>
+<td>1/10 000, couleur</td>
+<td>1/4 000</td>
+<td>1/4 500</td>
+</tr>
+<tr>
+<td>Clichés utilisés</td>
+<td>10</td>
+<td>15</td>
+<td>9</td>
+<td>28</td>
+<td>9</td>
+<td>18</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Pixel au sol</td>
+<td>45 cm</td>
+<td>11 cm</td>
+<td>18 cm</td>
+<td>9 cm</td>
+<td>28 cm</td>
+<td>9 cm</td>
+<td>16 cm</td>
+</tr>
+<tr>
+<td>Couverture du périmètre</td>
+<td>complète</td>
+<td>complète</td>
+<td>complète</td>
+<td>84 %</td>
+<td>complète</td>
+<td>complète</td>
+<td>complète</td>
+</tr>
+</tbody>
+</table>
+<p>Les années 2000 et suivantes n'ont pas été recalculées : l'IGN publie déjà des orthophotos (2003, 2008, 2014, 2018, 2021 et la vue actuelle), que la visionneuse affiche en direct.</p>
+<p><strong>Ce que je n'ai pas pris, et pourquoi.</strong></p>
+<ul>
+<li><strong>1923 (CAF B-126, 1/2 500)</strong> : c'est le survol le plus bas de tout l'inventaire, 11 clichés superbes le long des voies. Je n'ai pas réussi à le caler (voir plus bas). Un de ses clichés sert d'illustration dans ce document, mais il n'y a pas de carte de 1923.</li>
+<li><strong>1983 (FR 3612, 1/1 200, 160 clichés)</strong> : plus fin encore, mais je ne l'ai pas traité, faute de temps. C'est la piste la plus prometteuse pour une suite.</li>
+<li>1919 (flou), 1944 (vol américain du 11 août 1944), 1947, 1956, 1964, 1970, 1971, 1975 : couverts par des missions moins fines que celles retenues pour la même période.</li>
+</ul>
+<h2>Les étapes</h2>
+<p>La chaîne est celle de Saint-Leu-d'Esserent ; je ne redétaille que ce qui diffère. Les programmes sont dans <code>fabrication/</code>.</p>
+<ol>
+<li><strong>Relier les clichés entre eux</strong> (<code>ties.py</code>) : points communs SIFT entre clichés voisins. Écart médian après assemblage : 0,3 à 0,9 pixel selon les missions.</li>
+<li><strong>Assembler le bloc</strong> (<code>blk.py</code>) : d'abord à plat, puis avec un modèle de caméra et le relief (RGE ALTI de l'IGN).</li>
+<li><strong>Accrocher au terrain</strong> (<code>appuis_bande.py</code>, <code>st2b.py</code>, <code>st3.py</code>) : chaque cliché est comparé, par corrélation des contours, à une image déjà calée. La cascade a été : orthophoto actuelle → 1992, 1997 et 1985 ; puis 1973 ; 1960 sur l'actuelle et 1985 ; 1950 sur 1960 et l'actuelle ; 1934 sur 1950.</li>
+<li><strong>Égaliser la lumière</strong> (<code>radio.py</code>) puis <strong>rendre les tuiles</strong> (<code>render.py</code>) sur une grille commune en Lambert-93 : 12,5 cm par pixel au niveau 6, 6,25 cm au niveau 7 pour 1973 et 1992. Le rendu de 1985 est en couleur, ce que la chaîne d'origine ne savait pas faire.</li>
+<li><strong>Contrôler</strong> (<code>mkref.py</code>, <code>ctl.py</code>) : chaque mosaïque est comparée à l'orthophoto actuelle par blocs de 200 m, et regardée en damier.</li>
+</ol>
+<h2>Ce qui a raté</h2>
+<ul>
+<li><strong>1923 n'a pas pu être calé.</strong> Les positions fournies par l'IGN pour cette mission sont fausses (échelle et orientation). J'ai essayé une recherche automatique de la rotation et de l'échelle, une reconnaissance cliché par cliché, puis un placement à la main sur deux points (les ponts d'Austerlitz et de Bercy). Rien de fiable : la bande photographiée est presque entièrement ferroviaire, et tout y a été rebâti entre 1923 et 1950 (les halles de marchandises ont laissé place à la halle Freyssinet). Il n'y a presque aucun détail commun avec les images plus récentes. Il faudrait un plan de la gare de l'époque pour y prendre des points d'appui.</li>
+<li><strong>L'avant-guerre est donc représenté par 1934</strong>, un vol trois à cinq fois moins fin. Sa focale n'est pas renseignée : j'en ai essayé trois (130, 260 et 500 mm) et gardé celle qui donnait les plus petits écarts (130 mm). C'est un choix par l'essai, pas une donnée.</li>
+<li><strong>L'affinage final dégrade parfois le calage.</strong> Pour 1960, 1973 et 1934, la dernière étape (<code>st3.py</code>) donnait un résultat moins bon que l'étape précédente ; j'ai gardé l'étape précédente pour ces trois années. Je n'ai pas cherché pourquoi.</li>
+<li><strong>1960</strong> a d'abord été posé à 12 m de sa place, parce que je l'avais calé sur une mosaïque de 1973 incomplète. Il a fallu repartir de l'orthophoto actuelle.</li>
+<li>La machine a redémarré trois fois pendant les calculs ; les fichiers intermédiaires ont survécu, pas les calculs en cours.</li>
+</ul>
+<h2>Précision : ce qui est mesuré, ce qui ne l'est pas</h2>
+<p>Écart médian entre chaque mosaïque et sa référence, mesuré par corrélation sur des blocs de 200 m :</p>
+<table>
+<thead>
+<tr>
+<th>1934</th>
+<th>1950</th>
+<th>1960</th>
+<th>1973</th>
+<th>1985</th>
+<th>1992</th>
+<th>1997</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2,5 m (contre 1950)</td>
+<td>2,2 m</td>
+<td>1,1 m</td>
+<td>2,2 m</td>
+<td>2,0 m</td>
+<td>2,1 m</td>
+<td>2,0 m</td>
+</tr>
+</tbody>
+</table>
+<p>Ces chiffres sont à prendre avec prudence :</p>
+<ul>
+<li>ils reposent sur peu de blocs (4 à 24 selon l'année), parce que le quartier a tellement changé que la corrélation avec aujourd'hui échoue presque partout ;</li>
+<li>en ville, le haut des immeubles est déplacé par la perspective, de plusieurs mètres pour un immeuble de dix étages : une partie de l'écart mesuré n'est pas une erreur de calage, et inversement <strong>les toits ne se superposent pas d'une année à l'autre</strong>, seuls le sol, les voies et les quais le font ;</li>
+<li>je n'ai utilisé aucun point mesuré sur le terrain.</li>
+</ul>
+<p>En pratique : les rails, les quais et les ponts se raccordent à un ou deux mètres près d'une image à l'autre. C'est assez pour voir ce qui a changé, pas pour mesurer.</p>
+<p><strong>Autres limites.</strong> La mosaïque de 1973 ne couvre pas l'est du périmètre (Seine et quais au sud du pont de Bercy). La date exacte du vol de 1934 n'est pas connue ; celle de 1973 est lue à la main dans la marge d'un cliché. Les raccords entre clichés se voient par endroits sur les bâtiments hauts.</p>
+<h2>Les vues obliques</h2>
+<p>L'IGN conserve aussi des vues obliques du quartier (1921, 1923, 1947, 1951, 1953, 1956, 1958, 1961). J'en ai téléchargé 68 et retenu trois, dont le sujet se reconnaît sans doute possible : deux du 26 juin 1923 (mission CAF B-107) et une du 20 juillet 1951. Elles s'affichent par-dessus la carte pendant les étapes 2 et 5 de la visite. Comme Matthieu l'avait prévu, on ne peut pas les superposer aux cartes. J'ai écarté celles dont je n'étais pas sûr de l'emplacement (notamment des halles photographiées en 1961).</p>
+<p><img alt="Un cliché vertical de 1923, non calé : le pont d'Austerlitz, la place Valhubert et l'entrée de la gare" src="docs/vertical-1923-valhubert.jpg" /></p>
+<h2>La visite et la voix</h2>
+<p>Le texte de la visite (<code>visite.js</code>) s'appuie sur une recherche documentaire listée dans <a href="sources">SOURCES.md</a>. J'ai relu chaque phrase qui décrit une image en regardant l'image, et corrigé celles qui ne correspondaient pas (par exemple, je n'ai pas vu de camions le long de la halle en 1950, seulement des wagons). Les dates et les noms viennent des sources, que je n'ai pas toutes pu recouper.</p>
+<p>La voix est produite par ElevenLabs (<code>fabrication/voix.py</code>), une piste par étape ; les nombres sont écrits en toutes lettres avant l'envoi pour être bien prononcés. Je n'ai pas pu écouter les pistes : une erreur de prononciation est possible.</p>
+<h2>Refaire le travail</h2>
+<pre><code>export TRAVAIL=/chemin/de/travail
+python3 fabrication/sel.py &lt;identifiant de mission&gt; m50   # choix des clichés
+python3 fabrication/dl.py  &lt;identifiant de mission&gt; m50   # téléchargement
+M=m50 python3 fabrication/ties.py &amp;&amp; M=m50 python3 fabrication/blk.py
+fabrication/cal.sh m50 0.108 &quot;p60 onow&quot; p60:1:30 onow:0.7:30
+fabrication/final.sh
+python3 fabrication/voix.py &lt;identifiant de voix&gt;
+python3 fabrication/pages.py
+</code></pre>
+<p>Les réglages de chaque mission (focale, pas du scan, marges) sont dans <code>fabrication/com.py</code>.</p>
+</main></body></html>
