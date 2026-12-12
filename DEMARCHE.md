@@ -6,7 +6,7 @@ La méthode reprend celle de [Saint-Leu-d'Esserent vu du ciel](https://github.co
 
 ## Qui a fait quoi
 
-**Matthieu (mamatdunet)** a eu l'idée, a choisi les deux adresses (le 2 et le 72 avenue Pierre-Mendès-France, immeubles de la Caisse des Dépôts), a demandé de s'en tenir aux rues situées à moins de 500 m, de chercher les survols les plus bas et les plus fins, de couvrir si possible chaque décennie depuis l'avant-guerre, d'essayer les vues obliques comme illustrations, et de produire une visite guidée avec voix off tournée vers les agents de la Caisse.
+**Matthieu (mamatdunet)** a eu l'idée, a choisi les deux adresses (le 2 et le 72 avenue Pierre-Mendès-France, immeubles de la Caisse des Dépôts), a demandé de s'en tenir aux rues situées à moins de 500 m, de chercher les survols les plus bas et les plus fins, de couvrir si possible chaque décennie depuis l'avant-guerre, d'essayer les vues obliques comme illustrations, et de produire une visite guidée avec voix off tournée vers les agents de la Caisse. Une fois le site en ligne, il a relu la visite et demandé plusieurs retouches d'affichage, décrites plus bas : texte en sous-titre sur grand écran, lieux désignés sur les vues obliques, contours à la place des cercles.
 
 **Claude** a fait le reste : inventaire des missions, téléchargement, adaptation des programmes, calculs, contrôles, recherche documentaire, visionneuse, textes de la visite, voix, et ce document. Aucun logiciel de photogrammétrie n'a été utilisé : la chaîne est en Python avec NumPy, SciPy et OpenCV.
 
@@ -85,7 +85,9 @@ En pratique : les rails, les quais et les ponts se raccordent à un ou deux mèt
 
 ## Les vues obliques
 
-L'IGN conserve aussi des vues obliques du quartier (1921, 1923, 1947, 1951, 1953, 1956, 1958, 1961). J'en ai téléchargé 68 et retenu trois, dont le sujet se reconnaît sans doute possible : deux du 26 juin 1923 (mission CAF B-107) et une du 20 juillet 1951. Elles s'affichent par-dessus la carte pendant les étapes 2 et 5 de la visite. Comme Matthieu l'avait prévu, on ne peut pas les superposer aux cartes. J'ai écarté celles dont je n'étais pas sûr de l'emplacement (notamment des halles photographiées en 1961).
+L'IGN conserve aussi des vues obliques du quartier (1921, 1923, 1947, 1951, 1953, 1956, 1958, 1961). J'en ai téléchargé 68 et retenu trois, dont le sujet se reconnaît sans doute possible : deux du 26 juin 1923 (mission CAF B-107) et une du 20 juillet 1951. Elles s'affichent par-dessus la carte pendant les étapes 2 et 5 de la visite. Comme Matthieu l'avait prévu, on ne peut pas les superposer aux cartes.
+
+À sa demande, chaque lieu cité par la voix est entouré sur le cliché et étiqueté (gare de Lyon, gare d'Austerlitz, viaduc du métro, Magasins généraux, voies et halles). J'ai placé ces contours à l'œil, en pourcentage de l'image, puis je les ai contrôlés sur des captures. Ils apparaissent pendant la phrase qui les nomme. L'instant exact est estimé d'après la place du mot dans la phrase, pas mesuré sur l'enregistrement : un décalage d'une seconde est possible. La vue de 1951 se retire dès que la voix revient au bâtiment d'aujourd'hui. J'ai écarté celles dont je n'étais pas sûr de l'emplacement (notamment des halles photographiées en 1961).
 
 ![Un cliché vertical de 1923, non calé : le pont d'Austerlitz, la place Valhubert et l'entrée de la gare](docs/vertical-1923-valhubert.jpg)
 
@@ -93,7 +95,13 @@ L'IGN conserve aussi des vues obliques du quartier (1921, 1923, 1947, 1951, 1953
 
 Le texte de la visite (`visite.js`) s'appuie sur une recherche documentaire listée dans [SOURCES.md](SOURCES.md). J'ai relu chaque phrase qui décrit une image en regardant l'image, et corrigé celles qui ne correspondaient pas (par exemple, je n'ai pas vu de camions le long de la halle en 1950, seulement des wagons). Les dates et les noms viennent des sources, que je n'ai pas toutes pu recouper.
 
-La voix est produite par ElevenLabs (`fabrication/voix.py`), une piste par étape ; les nombres sont écrits en toutes lettres avant l'envoi pour être bien prononcés. Je n'ai pas pu écouter les pistes : une erreur de prononciation est possible.
+**Les lieux désignés sur la carte.** La première version entourait les lieux d'un cercle. Matthieu les a trouvés grossiers : ils sont remplacés par des contours qui suivent l'emprise du lieu. Pour les bâtiments qui existent encore (le 72, le 2, le 15-21, Le Monde, la halle Freyssinet, la grande halle de la gare, le ministère des Finances), le contour vient des emprises de la BD TOPO de l'IGN, élargies de 3 m et simplifiées. Pour ce qui a disparu ou n'est pas un bâtiment (Magasins généraux de 1950, quai de la Rapée, pont de Bercy, pont Charles-de-Gaulle, chantier de la gare), je l'ai tracé sur la mosaïque de l'époque. Chaque contour a été contrôlé sur la photo correspondante. Celui du « 50-60 » entoure tout l'îlot situé entre le 72 et la rue suivante : je n'ai pas trouvé l'emprise exacte des lots A5 et A6, c'est une supposition.
+
+Sur la carte comme sur les vues obliques, un contour s'affiche d'abord en trait épais, légèrement rempli, puis s'allège au bout d'une seconde et demie (trait fin, sans remplissage) pour ne pas masquer l'image.
+
+**Le texte à l'écran.** Sur téléphone comme sur grand écran, le bloc de la visite ne garde que le titre, le lien vers la source et le lecteur ; la phrase que la voix est en train de dire s'affiche au-dessus, comme un sous-titre. Si l'on coupe la voix, le texte complet de l'étape revient dans le bloc.
+
+La voix est produite par ElevenLabs (`fabrication/voix.py`), une piste par étape ; les nombres sont écrits en toutes lettres avant l'envoi pour être bien prononcés. Je n'ai pas pu écouter les pistes : une erreur de prononciation est possible. La piste de l'étape 3 a été refaite après le passage aux contours (« les trois contours » au lieu de « les trois cercles »).
 
 ## Refaire le travail
 

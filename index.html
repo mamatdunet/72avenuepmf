@@ -109,9 +109,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 #vue img{display:block;max-width:100%;margin:0 auto;object-fit:contain}
 #vue-rep{position:absolute;pointer-events:none}
 #vue-rep svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
-#vue-rep polygon{fill:rgba(255,210,63,.08);stroke:#ffd23f;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .5s}
+#vue-rep polygon{fill:#ffd23f;fill-opacity:.14;stroke:#ffd23f;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .5s}
 #vue-rep .etq{transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;box-shadow:0 1px 5px rgba(0,0,0,.6)}
 #vue-rep .on{opacity:1}
+/* un contour se montre franchement, puis s'allège au bout d'une seconde et demie pour laisser voir l'image */
+#vue-rep polygon.on,.contour{animation:alleger .7s 1.6s forwards}
+@keyframes alleger{to{stroke-width:1.3;fill-opacity:0}}
 #vue figcaption{font-size:12px;line-height:1.35;color:var(--encre-douce);padding:4px 2px 0}
 /* la phrase dite par la voix s'affiche au-dessus du bloc, comme un sous-titre de film */
 #n-texte.voix{position:absolute;left:0;right:0;bottom:100%;margin:0 0 12px;min-height:0;padding:0 4px;text-align:center;font-size:17px;line-height:1.6;font-weight:500;color:#fff;pointer-events:none}
@@ -345,7 +348,7 @@ body.visite #cartouche{display:none}
     Array.prototype.forEach.call(el('liste').querySelectorAll('button'),function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
     zones.clearLayers();
     (e.zone||[]).forEach(function(zn){var haut=zn[1][0];zn[1].forEach(function(p){if(p[1]>haut[1])haut=p;});
-      L.polygon(zn[1].map(function(p){return [p[1],p[0]];}),{color:'#ffd23f',weight:2.5,lineJoin:'miter',fill:false,interactive:false}).addTo(zones);
+      L.polygon(zn[1].map(function(p){return [p[1],p[0]];}),{color:'#ffd23f',weight:3,lineJoin:'miter',fillColor:'#ffd23f',fillOpacity:0.14,className:'contour',interactive:false}).addTo(zones);
       if(zn[0])L.tooltip({permanent:true,direction:'top',offset:[0,-4]}).setLatLng([haut[1],haut[0]]).setContent(zn[0]).addTo(zones);});
     cadrer(e);
     history.replaceState(null,'','#etape-'+(i+1));
